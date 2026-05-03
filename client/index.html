@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Task Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header>
+        <h1>Team Task Manager</h1>
+        <button id="logoutBtn" class="hidden">Logout</button>
+      </header>
+
+      <main>
+        <section id="authSection">
+          <div class="card auth-card">
+            <h2 id="authTitle">Login</h2>
+            <form id="authForm">
+              <div class="form-group hidden" id="nameGroup">
+                <label for="nameInput">Name</label>
+                <input id="nameInput" type="text" placeholder="Your name" />
+              </div>
+              <div class="form-group">
+                <label for="emailInput">Email</label>
+                <input id="emailInput" type="email" placeholder="name@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="passwordInput">Password</label>
+                <input id="passwordInput" type="password" placeholder="Password" />
+              </div>
+              <button type="submit" class="btn primary" id="authActionBtn">Login</button>
+            </form>
+            <p class="toggle-text">
+              <span id="toggleMessage">New here?</span>
+              <button id="toggleAuthBtn" class="link-btn">Create an account</button>
+            </p>
+            <p class="error-message" id="authError"></p>
+          </div>
+        </section>
+
+        <section id="dashboardSection" class="hidden">
+          <div class="grid dashboard-grid">
+            <div class="card stats-card">
+              <h3>Projects</h3>
+              <p id="projectCount">0</p>
+            </div>
+            <div class="card stats-card">
+              <h3>Tasks</h3>
+              <p id="taskCount">0</p>
+            </div>
+            <div class="card stats-card">
+              <h3>Overdue</h3>
+              <p id="overdueCount">0</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <h2>Projects</h2>
+              <button id="newProjectBtn" class="btn secondary">New Project</button>
+            </div>
+            <div id="projectList" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <h2>Tasks</h2>
+              <button id="newTaskBtn" class="btn secondary">New Task</button>
+            </div>
+            <div id="taskList" class="list"></div>
+          </div>
+        </section>
+      </main>
+
+      <div id="modalBackdrop" class="modal-backdrop hidden">
+        <div class="modal-card">
+          <h3 id="modalTitle"></h3>
+          <form id="modalForm"></form>
+          <div class="modal-actions">
+            <button id="cancelModal" class="btn secondary">Cancel</button>
+            <button id="submitModal" class="btn primary">Save</button>
+          </div>
+          <p class="error-message" id="modalError"></p>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
